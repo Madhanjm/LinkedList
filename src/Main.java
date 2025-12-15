@@ -2,35 +2,20 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-      GenricLinkedList<Integer> intList=new GenricLinkedList();
-      intList.insertAtRare(1);
-      intList.insertAtRare(2);
-      intList.insertAtRare(3);
-      intList.display();
-      System.out.println();
-      System.out.println("Size"+intList.size());
+      StackImplemenation<Integer> stack=new StackImplemenation<>();
 
-      intList.deleteByValue(2);
-      intList.display();
-      System.out.println();
-
-      intList.insertAtFront(0);
-      intList.display();
+      stack.push(1);
+      stack.push(2);
+      stack.push(3);
+      stack.push(4);
+      stack.display();
 
       System.out.println();
-      System.out.println("Size"+intList.size());
+      System.out.println("Poped Element Is "+stack.pop());
 
-      intList.deleteAtFront();
-      intList.display();
+      System.out.println("Peak Element is "+stack.peek());
+      System.out.println("Stack is Empty : "+stack.isEmpty());
 
-      System.out.println();
-      System.out.println("Size"+intList.size());
-      intList.deleteAtRare();
-      intList.display();
 
-      System.out.println();
-      System.out.println("Size"+intList.size());
-
-      System.out.println(intList.isEmpty());
     }
 }
