@@ -70,12 +70,57 @@ public class GenricLinkedList<T> {
             size--;
     }
 
-    public int size(){
-        return size;
-    }
-
     public boolean isEmpty(){
         return head==null;
+    }
+
+    public void insertAtParticluarPosition(T data,int position){
+        if(position < 1 || position > size+1){
+            System.out.print("Invalid Position");
+            return;
+        }
+        if(position==1){
+            insertAtFront(data);
+            return;
+        }
+        if(position==size+1)
+        {
+            insertAtRare(data);
+            return;
+        }
+
+        Node<T> newNode=new Node<>(data);
+        Node<T> temp = head;
+
+        for(int i=1;i<position-1;i++){
+            temp=temp.next;
+        }
+        newNode.next=temp.next;
+        temp.next=newNode;
+        size++;
+    }
+
+    public void deleteAtParticluarPosition(T data,int position){
+        if(position < 1 || position > size+1){
+            System.out.print("Invalid Position");
+            return;
+        }
+        if(position==1){
+            deleteAtFront();
+            return;
+        }
+
+        Node<T> temp = head;
+
+        for(int i=1;i<position-1;i++){
+            temp=temp.next;
+        }
+        temp.next=temp.next.next;
+        size--;
+    }
+
+    public int size(){
+        return size;
     }
 
     public void display(){

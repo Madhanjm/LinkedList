@@ -24,6 +24,8 @@ public class StackImplemenation<T>{
         }
         return top.data;
     }
+
+
     public boolean isEmpty(){
         return top==null;
     }
