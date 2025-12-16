@@ -2,48 +2,20 @@
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        GenricLinkedList<Integer> intList=new GenricLinkedList();
-        intList.insertAtRare(1);
-        intList.insertAtRare(2);
-        intList.insertAtRare(3);
-        intList.display();
-        System.out.println();
-        System.out.println("Size"+intList.size());
+        QueueUsingLinkedList<Integer> intList=new QueueUsingLinkedList<>();
 
-        intList.deleteByValue(2);
-        intList.display();
-        System.out.println();
-
-        intList.insertAtFront(0);
+        intList.enqueue(1);
+        intList.enqueue(2);
+        intList.enqueue(3);
+        intList.enqueue(4);
         intList.display();
 
         System.out.println();
-        System.out.println("Size"+intList.size());
-
-        intList.deleteAtFront();
+        intList.dequeue();
         intList.display();
 
         System.out.println();
-        System.out.println("Size"+intList.size());
-        intList.deleteAtRare();
-        intList.display();
-
-        System.out.println();
-        System.out.println("Size"+intList.size());
-
-        System.out.println(intList.isEmpty());
-
-        intList.insertAtParticluarPosition(5,2);
-        intList.display();
-
-        System.out.println();
-        intList.insertAtParticluarPosition(0,1);
-        intList.display();
-
-        System.out.println();
-        intList.deleteAtParticluarPosition(0,1);
-        intList.display();
-        System.out.println();
-        System.out.println("Size"+intList.size());
+        System.out.println("Peak Element "+intList.peek());
+        System.out.println("Size of Dequeue "+intList.size());
     }
 }
